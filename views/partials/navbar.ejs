@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-lg classic-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">Make My Trip Classic</a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/services?category=flight">Flights</a></li>
+        <li class="nav-item"><a class="nav-link" href="/services?category=hotel">Hotels</a></li>
+        <li class="nav-item"><a class="nav-link" href="/services?category=rail">Railways</a></li>
+        <li class="nav-item"><a class="nav-link" href="/services?category=bus">Buses</a></li>
+        <li class="nav-item"><a class="nav-link" href="/services">All Services</a></li>
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        <% if (currentUser) { %>
+          <span class="welcome-badge">Hi, <%= currentUser.fullName %></span>
+          <a class="btn btn-warning btn-sm" href="<%= currentUser.role === 'admin' ? '/dashboard/admin' : '/dashboard/customer' %>">Dashboard</a>
+          <form action="/auth/logout" method="POST" class="d-inline">
+            <button class="btn btn-light btn-sm">Logout</button>
+          </form>
+        <% } else { %>
+          <a class="btn btn-light btn-sm" href="/auth/login">Login</a>
+          <a class="btn btn-warning btn-sm" href="/auth/signup">User Signup</a>
+          <a class="btn btn-danger btn-sm" href="/auth/admin-signup">Admin Signup</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

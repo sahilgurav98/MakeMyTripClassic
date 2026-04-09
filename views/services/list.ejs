@@ -1,0 +1,40 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/flash") %>
+
+<div class="container py-5">
+  <div class="page-panel mb-4">
+    <h1>Travel Services</h1>
+    <p>Showing <strong><%= category === "all" ? "all services" : category + " services" %></strong>.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-sm btn-outline-primary" href="/services">All</a>
+      <a class="btn btn-sm btn-outline-primary" href="/services?category=flight">Flights</a>
+      <a class="btn btn-sm btn-outline-primary" href="/services?category=hotel">Hotels</a>
+      <a class="btn btn-sm btn-outline-primary" href="/services?category=rail">Railways</a>
+      <a class="btn btn-sm btn-outline-primary" href="/services?category=bus">Buses</a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <% packages.forEach((pkg) => { %>
+      <div class="col-md-6 col-lg-4">
+        <div class="card travel-card h-100">
+          <img src="<%= pkg.image_url %>" class="card-img-top" alt="<%= pkg.title %>">
+          <div class="card-body">
+            <span class="badge text-bg-success text-uppercase mb-2"><%= pkg.category %></span>
+            <h5><%= pkg.title %></h5>
+            <p class="mb-1"><strong>Route:</strong> <%= pkg.source_city %> to <%= pkg.destination_city %></p>
+            <p class="mb-1"><strong>Duration:</strong> <%= pkg.duration_label %></p>
+            <p class="small"><%= pkg.description %></p>
+            <p class="price-tag">INR <%= Number(pkg.price).toLocaleString("en-IN") %></p>
+          </div>
+          <div class="card-footer bg-white border-0 pb-3">
+            <a href="/bookings/new/<%= pkg.id %>" class="btn btn-warning w-100">Book This</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<%- include("../partials/footer") %>

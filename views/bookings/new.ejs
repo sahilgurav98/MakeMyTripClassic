@@ -1,0 +1,50 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/flash") %>
+
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card travel-card">
+        <img src="<%= travelPackage.image_url %>" class="card-img-top" alt="<%= travelPackage.title %>">
+        <div class="card-body">
+          <span class="badge text-bg-primary text-uppercase"><%= travelPackage.category %></span>
+          <h3 class="mt-2"><%= travelPackage.title %></h3>
+          <p><strong>From:</strong> <%= travelPackage.source_city %></p>
+          <p><strong>To:</strong> <%= travelPackage.destination_city %></p>
+          <p><strong>Duration:</strong> <%= travelPackage.duration_label %></p>
+          <p><strong>Fare:</strong> INR <%= Number(travelPackage.price).toLocaleString("en-IN") %> per traveller</p>
+          <p><%= travelPackage.description %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="form-panel">
+        <h2 class="mb-4">Confirm Booking</h2>
+        <form action="/bookings/new/<%= travelPackage.id %>" method="POST">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Travel Date</label>
+              <input type="date" name="travelDate" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Travellers</label>
+              <input type="number" name="travellersCount" class="form-control" min="1" value="1" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Rooms (hotel only)</label>
+              <input type="number" name="roomCount" class="form-control" min="1" value="1">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Special Request</label>
+              <textarea name="specialRequest" rows="4" class="form-control" placeholder="Window seat, deluxe room, lower berth, etc."></textarea>
+            </div>
+          </div>
+          <button class="btn btn-warning mt-4">Complete Booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/footer") %>

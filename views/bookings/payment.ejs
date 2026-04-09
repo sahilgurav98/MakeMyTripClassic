@@ -1,0 +1,65 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/flash") %>
+
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card travel-card">
+        <img src="<%= booking.image_url %>" class="card-img-top" alt="<%= booking.title %>">
+        <div class="card-body">
+          <span class="badge text-bg-primary text-uppercase"><%= booking.booking_type %></span>
+          <h3 class="mt-2"><%= booking.title %></h3>
+          <p><strong>Route:</strong> <%= booking.source_city %> to <%= booking.destination_city %></p>
+          <p><strong>Travel Date:</strong> <%= new Date(booking.travel_date).toLocaleDateString("en-IN") %></p>
+          <p><strong>Travellers:</strong> <%= booking.travellers_count %></p>
+          <p><strong>Amount:</strong> INR <%= Number(booking.total_amount).toLocaleString("en-IN") %></p>
+          <p><strong>Status:</strong> <%= booking.payment_status %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="form-panel">
+        <h2 class="mb-3">Complete Payment</h2>
+        <p class="text-muted">Review your trip details and complete payment to confirm this booking.</p>
+
+        <form action="/bookings/<%= booking.id %>/payment" method="POST">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Payment Method</label>
+              <select name="paymentMethod" class="form-select" required>
+                <option value="Card">Credit / Debit Card</option>
+                <option value="UPI">UPI</option>
+                <option value="Net Banking">Net Banking</option>
+                <option value="Wallet">Wallet</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Card / UPI Number</label>
+              <input type="text" class="form-control" value="4111 1111 1111 1111" readonly>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Name on Payment</label>
+              <input type="text" class="form-control" value="<%= booking.title %> Customer" readonly>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Expiry</label>
+              <input type="text" class="form-control" value="12/30" readonly>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">CVV</label>
+              <input type="password" class="form-control" value="123" readonly>
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-4">
+            <button class="btn btn-warning">Complete Payment</button>
+            <a href="/dashboard/customer" class="btn btn-outline-primary">Back to Dashboard</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,83 @@
+<%- include("partials/head") %>
+<%- include("partials/navbar") %>
+<%- include("partials/flash") %>
+
+<section class="hero-section">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <div class="hero-panel">
+          <p class="small-label">Your trusted travel booking portal</p>
+          <h1 class="display-5 fw-bold">Book Flights, Hotels, Trains, and Buses through a clean and dependable travel portal.</h1>
+          <p class="lead">A full-stack EJS and MySQL booking platform with separate dashboards for customers and administrators.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="/services" class="btn btn-warning btn-lg">Start Booking</a>
+            <a href="/auth/signup" class="btn btn-outline-light btn-lg">Create User Account</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="booking-box">
+          <h3 class="mb-3">Quick Links</h3>
+          <div class="row g-3">
+            <div class="col-6"><a class="service-shortcut flight" href="/services?category=flight">Flights</a></div>
+            <div class="col-6"><a class="service-shortcut hotel" href="/services?category=hotel">Hotels</a></div>
+            <div class="col-6"><a class="service-shortcut rail" href="/services?category=rail">Railways</a></div>
+            <div class="col-6"><a class="service-shortcut bus" href="/services?category=bus">Buses</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container my-5">
+  <div class="section-header">
+    <h2>Featured Travel Deals</h2>
+    <p>Simple cards, clear pricing, and direct booking access.</p>
+  </div>
+  <div class="row g-4">
+    <% featuredPackages.forEach((pkg) => { %>
+      <div class="col-md-6 col-lg-3">
+        <div class="card travel-card h-100">
+          <img src="<%= pkg.image_url %>" class="card-img-top" alt="<%= pkg.title %>">
+          <div class="card-body">
+            <span class="badge text-bg-primary text-uppercase mb-2"><%= pkg.category %></span>
+            <h5 class="card-title"><%= pkg.title %></h5>
+            <p class="card-text"><%= pkg.source_city %> to <%= pkg.destination_city %></p>
+            <p class="card-text small"><%= pkg.description %></p>
+            <p class="price-tag">INR <%= Number(pkg.price).toLocaleString("en-IN") %></p>
+          </div>
+          <div class="card-footer bg-white border-0 pb-3">
+            <a href="/bookings/new/<%= pkg.id %>" class="btn btn-warning w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container mb-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="info-strip bg-flight">
+        <h4>Flights</h4>
+        <p>Domestic and international air travel with fixed sample fare plans.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="info-strip bg-hotel">
+        <h4>Hotels</h4>
+        <p>Budget to premium stays with room booking support.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="info-strip bg-bus">
+        <h4>Rail & Bus</h4>
+        <p>Multi-city ground transport options for a complete old-style portal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

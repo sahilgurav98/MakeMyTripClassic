@@ -1,0 +1,47 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/flash") %>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="form-panel">
+        <h2 class="mb-4"><%= role === "admin" ? "Admin Signup" : "Customer Signup" %></h2>
+        <form action="/auth/signup" method="POST">
+          <input type="hidden" name="role" value="<%= role %>">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <input type="text" name="fullName" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              <input type="text" name="phone" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" required>
+            </div>
+            <% if (role === "admin") { %>
+              <div class="col-12">
+                <label class="form-label">Admin Signup Code</label>
+                <input type="text" name="adminCode" class="form-control" required>
+              </div>
+            <% } %>
+            <div class="col-md-6">
+              <label class="form-label">Password</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Confirm Password</label>
+              <input type="password" name="confirmPassword" class="form-control" required>
+            </div>
+          </div>
+          <button class="btn btn-warning w-100 mt-4">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/footer") %>

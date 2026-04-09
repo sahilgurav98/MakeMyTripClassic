@@ -1,0 +1,82 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+<%- include("../partials/flash") %>
+
+<div class="container py-5">
+  <div class="page-panel mb-4">
+    <h1>Customer Dashboard</h1>
+    <p>Manage your profile and view all your travel bookings in one place.</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="dashboard-card">
+        <h4>Profile</h4>
+        <p><strong>Name:</strong> <%= user.full_name %></p>
+        <p><strong>Email:</strong> <%= user.email %></p>
+        <p><strong>Phone:</strong> <%= user.phone %></p>
+        <p><strong>Role:</strong> <%= user.role %></p>
+        <a href="/services" class="btn btn-warning w-100">Book More Trips</a>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="dashboard-card">
+        <h4 class="mb-3">My Bookings</h4>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Trip</th>
+                <th>Type</th>
+                <th>Date</th>
+                <th>Travellers</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th>Refund</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (bookings.length === 0) { %>
+                <tr>
+                  <td colspan="9" class="text-center">No bookings yet.</td>
+                </tr>
+              <% } %>
+              <% bookings.forEach((booking) => { %>
+                <tr>
+                  <td><%= booking.title %></td>
+                  <td class="text-capitalize"><%= booking.booking_type %></td>
+                  <td><%= new Date(booking.travel_date).toLocaleDateString("en-IN") %></td>
+                  <td><%= booking.travellers_count %></td>
+                  <td><span class="badge text-bg-success"><%= booking.booking_status %></span></td>
+                  <td><span class="badge text-bg-primary"><%= booking.payment_status %></span></td>
+                  <td><span class="badge text-bg-dark"><%= booking.refund_status %></span></td>
+                  <td>INR <%= Number(booking.total_amount).toLocaleString("en-IN") %></td>
+                  <td>
+                    <% if (booking.payment_status === "Pending") { %>
+                      <a href="/bookings/<%= booking.id %>/payment" class="btn btn-sm btn-warning">Complete Payment</a>
+                    <% } %>
+
+                    <% if (booking.payment_status === "Paid" && booking.refund_status === "Not Requested") { %>
+                      <form action="/bookings/<%= booking.id %>/refund" method="POST" class="refund-form">
+                        <input type="hidden" name="refundReason" value="Customer asked for refund">
+                        <button class="btn btn-sm btn-outline-danger">Ask for Refund</button>
+                      </form>
+                    <% } %>
+
+                    <% if (booking.payment_status !== "Pending" && !(booking.payment_status === "Paid" && booking.refund_status === "Not Requested")) { %>
+                      <span class="text-muted small">Updated</span>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../partials/footer") %>
